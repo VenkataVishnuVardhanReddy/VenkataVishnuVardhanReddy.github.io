@@ -175,6 +175,8 @@ figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
 .bar i{display:block;height:22px;border-radius:5px;background:var(--teal)}
 .bar.after i{background:var(--claret);min-width:6px}
 .bar em{font-style:normal;font-weight:600;text-align:right}
+.demo{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+.demo:hover,.demo:focus-visible{background:var(--claret)}
 #cards>.card:last-child:nth-child(even){grid-column:1/-1}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.card.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -247,7 +249,7 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
      stack:['Python','Async FastAPI','Docker','PostgreSQL','spaCy NER','Prometheus']},
     {name:'agentic-research-assistant', focus:'Cyclic Agentic RAG & Verification', big:'3 loops',
      res:'Query rewriting + automated LLM-as-judge grading (up to <strong>3 bounded retry loops</strong>)',
-     stack:['Python','LangGraph','LangChain','ChromaDB','Llama-3','FastAPI']},
+     stack:['Python','LangGraph','LangChain','ChromaDB','Llama-3','FastAPI'], demo:'https://vishnu-research-agent.streamlit.app/'},
     {name:'thesis_vulnerability_analysis', focus:"Master's Thesis (RISE Research Institutes of Sweden)", big:'2,994',
      res:'<strong>2,994</strong> automated evaluation runs across <strong>256</strong> repositories, <strong>0% data loss</strong>',
      stack:['Python','Pydantic','Automated Benchmarking']},
@@ -265,6 +267,7 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
       <div class="focus">${esc(p.focus)}</div>
       <div class="big">${esc(p.big)}</div>
       <p class="res">${p.res}</p>
+      ${p.demo ? `<a class="demo" href="${p.demo}">Try the live demo &rarr;</a>` : ''}
       <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
     </article>`).join(''));
 
